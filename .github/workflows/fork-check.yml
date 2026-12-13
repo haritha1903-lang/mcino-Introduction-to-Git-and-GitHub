@@ -1,0 +1,29 @@
+
+name: Verify Fork Repository
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check fork using curl
+        run: |
+          URL="https://api.github.com/repos/haritha1903-lang/mcino-Introduction-to-Git-and-GitHub"
+
+          {
+            echo '$ curl -sS '"$URL"
+            curl -sS "$URL"
+          } > forked-repo
+
+          cat forked-repo
+
+      - name: Upload forked-repo
+        uses: actions/upload-artifact@v4
+        with:
+          name: forked-repo
+          path: forked-repo
